@@ -42,20 +42,20 @@ function totp(secretB32, timeMs) {
     await page.getByPlaceholder('GitHub — aayushpoonia10').fill('GitHub (demo)');
     await page.getByPlaceholder('GitHub', { exact: true }).fill('GitHub');
     await page.getByPlaceholder('JBSW Y3DP EHPK 3PXP').fill('JBSWY3DPEHPK3PXP');
-    await page.getByText('＋ Add account').click();
+    await page.getByText('+ Add account').click();
     await page.waitForSelector('text=GitHub (demo)');
 
     // 2. Add a second demo account via otpauth:// URL
-    await page.getByText('🔗 Paste otpauth:// URL').click();
+    await page.getByRole('tab', { name: 'Paste otpauth:// URL' }).click();
     await page.getByPlaceholder(/otpauth:\/\/totp/).fill('otpauth://totp/DemoBank:demo-user?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&issuer=DemoBank');
-    await page.getByText('＋ Add from URL').click();
+    await page.getByText('+ Add from URL').click();
     await page.waitForSelector('text=demo-user');
 
     // 3. Invalid secret must be rejected with an error
-    await page.getByText('✏️ Manual entry').click();
+    await page.getByRole('tab', { name: 'Manual entry' }).click();
     await page.getByPlaceholder('GitHub — aayushpoonia10').fill('Bad Demo');
     await page.getByPlaceholder('JBSW Y3DP EHPK 3PXP').fill('NOT-BASE32!!!');
-    await page.getByText('＋ Add account').click();
+    await page.getByText('+ Add account').click();
     await page.waitForSelector('text=not valid Base32');
     console.log('Invalid secret rejected: true');
 
@@ -69,7 +69,7 @@ function totp(secretB32, timeMs) {
 
     // 5. Copy on click
     await page.locator('.account .code-block').first().click();
-    await page.waitForSelector('text=✓ Copied!');
+    await page.waitForSelector('text=copied');
     console.log('Copy on tap: true');
 
     // 6. Show secret reveals it, localStorage holds accounts only (no codes sent anywhere)
@@ -80,11 +80,11 @@ function totp(secretB32, timeMs) {
     console.log('No external network requests:', external.length === 0, external);
 
     // 7. Search filters
-    await page.getByPlaceholder('🔍 Search accounts…').fill('demobank');
+    await page.getByPlaceholder('Search accounts').fill('demobank');
     await page.waitForSelector('text=demo-user');
     const visible = await page.locator('.account').count();
     console.log('Search filters to 1 account:', visible === 1);
-    await page.getByPlaceholder('🔍 Search accounts…').fill('');
+    await page.getByPlaceholder('Search accounts').fill('');
 
     // 8. Delete with confirm
     await page.locator('.account .icon-btn.danger').first().click();
@@ -95,7 +95,7 @@ function totp(secretB32, timeMs) {
     await page.getByPlaceholder('GitHub — aayushpoonia10').fill('GitHub (demo)');
     await page.getByPlaceholder('GitHub', { exact: true }).fill('GitHub');
     await page.getByPlaceholder('JBSW Y3DP EHPK 3PXP').fill('JBSWY3DPEHPK3PXP');
-    await page.getByText('＋ Add account').click();
+    await page.getByText('+ Add account').click();
     await page.waitForSelector('text=GitHub (demo)');
 
     await page.locator('.accounts').scrollIntoViewIfNeeded();
@@ -110,13 +110,13 @@ function totp(secretB32, timeMs) {
     await mob.getByPlaceholder('GitHub — aayushpoonia10').fill('GitHub (demo)');
     await mob.getByPlaceholder('GitHub', { exact: true }).fill('GitHub');
     await mob.getByPlaceholder('JBSW Y3DP EHPK 3PXP').fill('JBSWY3DPEHPK3PXP');
-    await mob.getByText('＋ Add account').click();
+    await mob.getByText('+ Add account').click();
     await mob.waitForSelector('text=GitHub (demo)');
-    await mob.getByText('🔗 Paste otpauth:// URL').click();
+    await mob.getByRole('tab', { name: 'Paste otpauth:// URL' }).click();
     await mob.getByPlaceholder(/otpauth:\/\/totp/).fill('otpauth://totp/DemoBank:demo-user?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&issuer=DemoBank');
-    await mob.getByText('＋ Add from URL').click();
+    await mob.getByText('+ Add from URL').click();
     await mob.waitForSelector('text=demo-user');
-    await mob.getByText('✏️ Manual entry').click();
+    await mob.getByRole('tab', { name: 'Manual entry' }).click();
     await mob.locator('.accounts').scrollIntoViewIfNeeded();
     await mob.waitForTimeout(1200);
     await mob.screenshot({ path: path.join(__dirname, 'screenshot-mobile.png') });

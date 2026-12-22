@@ -156,37 +156,28 @@ export default function App() {
 
   return (
     <div className="page">
-      <header className="hero">
-        <div className="hero-inner">
-          <div className="badge">🔐 100% offline · no account · no server</div>
-          <h1>Offline TOTP Authenticator</h1>
-          <p className="subtitle">
-            Your 2FA codes, generated in this browser with WebCrypto. Nothing is ever sent
-            anywhere — your secrets live only in this device's local storage.
-          </p>
-          <div className="global-bar" aria-label="Time until codes refresh">
-            <div className="global-bar-fill" style={{ width: `${(remaining / PERIOD) * 100}%` }} />
-            <span>Codes refresh in {remaining}s</span>
-          </div>
-        </div>
+      <header className="top">
+        <h1>Offline TOTP Authenticator</h1>
+        <p className="intro">
+          2FA codes generated in your browser. Nothing is sent anywhere.
+        </p>
+        <p className="refresh-line">Codes refresh in {remaining}s</p>
       </header>
 
       <main className="container">
         <div className="warning" role="note">
-          <strong>⚠️ Secrets stay on this device.</strong> Accounts are stored in this
-          browser's localStorage only. If you clear browser data or switch devices, they are
-          gone — keep your original setup keys / QR codes somewhere safe. This app never
-          uploads anything.
+          <strong>Note:</strong> secrets are stored only in this browser's localStorage.
+          Clear your browser data and they are gone — keep your setup keys safe.
         </div>
 
         <section className="card add-card">
           <h2>Add an account</h2>
           <div className="tabs" role="tablist">
             <button role="tab" aria-selected={tab === 'manual'} className={tab === 'manual' ? 'active' : ''} onClick={() => { setTab('manual'); setError('') }}>
-              ✏️ Manual entry
+              Manual entry
             </button>
             <button role="tab" aria-selected={tab === 'otpauth'} className={tab === 'otpauth' ? 'active' : ''} onClick={() => { setTab('otpauth'); setError('') }}>
-              🔗 Paste otpauth:// URL
+              Paste otpauth:// URL
             </button>
           </div>
 
@@ -205,7 +196,7 @@ export default function App() {
                 <input value={secret} onChange={(e) => setSecret(e.target.value)} placeholder="JBSW Y3DP EHPK 3PXP" autoComplete="off" spellCheck={false} className="mono" />
               </label>
               <p className="hint">Find it in the service's 2FA setup under “can't scan the QR code? Enter the setup key manually”.</p>
-              <button type="submit" className="btn-primary">＋ Add account</button>
+              <button type="submit" className="btn-primary">+ Add account</button>
             </form>
           ) : (
             <form onSubmit={handleOtpauthSubmit} className="form">
@@ -221,7 +212,7 @@ export default function App() {
                 />
               </label>
               <p className="hint">Paste the URL behind a 2FA QR code — most authenticator apps and password managers can share it. Name, issuer and secret are filled in automatically.</p>
-              <button type="submit" className="btn-primary">＋ Add from URL</button>
+              <button type="submit" className="btn-primary">+ Add from URL</button>
             </form>
           )}
           {error && <p className="error" role="alert">{error}</p>}
@@ -230,12 +221,12 @@ export default function App() {
 
         <section className="accounts">
           <div className="accounts-head">
-            <h2>Your accounts <span className="count">{accounts.length}</span></h2>
+            <h2>Your accounts <span className="count">({accounts.length})</span></h2>
             <input
               className="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="🔍 Search accounts…"
+              placeholder="Search accounts"
               aria-label="Search accounts"
               autoComplete="off"
             />
@@ -243,7 +234,6 @@ export default function App() {
 
           {accounts.length === 0 ? (
             <div className="empty">
-              <div className="empty-icon">🔑</div>
               <p><strong>No accounts yet.</strong></p>
               <p>Add your first account above — paste the setup key from any site's 2FA settings and your 6-digit codes will appear here, refreshing every 30 seconds.</p>
             </div>
@@ -265,7 +255,7 @@ export default function App() {
                       <span className="acc-name">{acc.name}</span>
                       {acc.issuer && <span className="acc-issuer">{acc.issuer}</span>}
                       <span className="code mono">{code.slice(0, 3)} {code.slice(3)}</span>
-                      <span className="copy-hint">{copiedId === acc.id ? '✓ Copied!' : 'tap to copy'}</span>
+                      <span className="copy-hint">{copiedId === acc.id ? 'copied' : 'tap to copy'}</span>
                     </button>
                     <div className="acc-side">
                       <CountdownRing remaining={entry.remaining} />
@@ -276,7 +266,7 @@ export default function App() {
                           aria-label={showSecrets[acc.id] ? 'Hide secret' : 'Show secret'}
                           title={showSecrets[acc.id] ? 'Hide secret' : 'Show secret'}
                         >
-                          {showSecrets[acc.id] ? '🙈' : '👁️'}
+                          {showSecrets[acc.id] ? 'hide' : 'show'}
                         </button>
                         {confirmDeleteId === acc.id ? (
                           <span className="delete-confirm">
@@ -284,7 +274,7 @@ export default function App() {
                             <button className="btn-ghost" onClick={() => setConfirmDeleteId(null)}>Keep</button>
                           </span>
                         ) : (
-                          <button className="icon-btn danger" onClick={() => setConfirmDeleteId(acc.id)} aria-label={`Delete ${acc.name}`} title="Delete account">🗑️</button>
+                          <button className="icon-btn danger" onClick={() => setConfirmDeleteId(acc.id)} aria-label={`Delete ${acc.name}`} title="Delete account">delete</button>
                         )}
                       </div>
                     </div>
@@ -298,18 +288,8 @@ export default function App() {
           )}
         </section>
 
-        <section className="how">
-          <h2>How it works</h2>
-          <ol>
-            <li><strong>RFC 6238 TOTP.</strong> Each code is HMAC-SHA1 of the 30-second time counter, computed with WebCrypto in your browser.</li>
-            <li><strong>Base32 secrets.</strong> The setup key from any service is decoded locally — the same format Google Authenticator and Authy use.</li>
-            <li><strong>Nothing leaves the device.</strong> No backend, no analytics, no sync. Accounts live only in localStorage until you delete them.</li>
-          </ol>
-        </section>
 
-        <footer className="footer">
-          Free forever · No sign-up · No server · Works offline once loaded · Built with React + Vite
-        </footer>
+
       </main>
     </div>
   )
