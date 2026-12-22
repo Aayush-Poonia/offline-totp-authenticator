@@ -1,7 +1,7 @@
 # LinkedIn Post Draft — DRAFT (not posted)
 
 > Status: DRAFT — awaiting Aayush's approval. Do not post without approval.
-> GitHub / Vercel links below are TODO — fill in after the repo is created and deployed.
+> Live links filled in on 22 Dec 2026 after GitHub push and Vercel deploy.
 
 ---
 
@@ -22,7 +22,7 @@ The catch, stated honestly in the app itself: your secrets are stored on that on
 
 Why I built it: 2FA is the single highest-leverage security habit, but most authenticator apps are black boxes. I wanted to see exactly how a TOTP code is made — Base32 decode, HMAC, dynamic truncation — and prove it against the RFC vectors instead of trusting a library blindly.
 
-Try it live: [TODO: Vercel link]
-Source code: [TODO: GitHub link]
+Try it live: https://offline-totp-authenticator.vercel.app
+Source code: https://github.com/Aayush-Poonia/offline-totp-authenticator
 
 #WebDevelopment #CyberSecurity #2FA #TOTP #React #JavaScript #OpenSource #BuildInPublic #WebCrypto #Privacy
